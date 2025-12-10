@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4">{{ note and "Edit note" or "New note" }}</h1>
+  <div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('notes.list_notes') }}">Back</a>
+    {% if note %}
+    <form method="post" action="{{ url_for('notes.delete_note', note_id=note.id) }}" class="d-inline">
+      {{ form.hidden_tag() }}
+      <button type="submit" class="btn btn-outline-danger">Delete</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-6">
+    <form method="post" id="noteForm">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.title.label(class="form-label") }}
+        {{ form.title(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.content.label(class="form-label") }}
+        {{ form.content(class="form-control", rows=12, id="contentField") }}
+      </div>
+      {{ form.submit(class="btn btn-primary") }}
+    </form>
+  </div>
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="mb-0 text-primary">Live preview</h5>
+          <small class="text-muted">Markdown → HTML</small>
+        </div>
+        <div id="previewArea" class="border rounded p-3 bg-light" style="min-height: 300px;">
+          <p class="text-muted mb-0">Start typing to see preview.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% block scripts %}
+{{ super() }}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const textarea = document.getElementById("contentField");
+    const preview = document.getElementById("previewArea");
+    if (!textarea || !preview) return;
+
+    async function updatePreview() {
+      const content = textarea.value || "";
+      if (!content.trim()) {
+        preview.innerHTML = '<p class="text-muted mb-0">Start typing to see preview.</p>';
+        return;
+      }
+      try {
+        const res = await fetch("{{ url_for('notes.preview_markdown') }}", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": document.querySelector('meta[name="csrf-token"]').content
+          },
+          body: JSON.stringify({ content })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          preview.innerHTML = data.html || "";
+        }
+      } catch (e) {
+        preview.innerHTML = '<p class="text-danger mb-0">Preview unavailable.</p>';
+      }
+    }
+
+    textarea.addEventListener("input", () => {
+      window.clearTimeout(textarea._debounce);
+      textarea._debounce = setTimeout(updatePreview, 200);
+    });
+
+    updatePreview();
+  });
+</script>
+{% endblock %}
+{% endblock %}
+

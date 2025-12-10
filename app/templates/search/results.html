@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Search</h1>
+  <form class="d-flex" method="get" action="{{ url_for('search.search') }}">
+    <input type="text" class="form-control app-search" name="q" value="{{ query }}" placeholder="Search notes">
+    <button class="btn btn-search ms-2" type="submit">Search</button>
+  </form>
+</div>
+{% if query %}
+  <p class="text-muted">Results for "{{ query }}": {{ results|length }}</p>
+  {% if results %}
+    <div class="list-group">
+      {% for note in results %}
+        <a href="{{ url_for('notes.view_note', note_id=note.id) }}" class="list-group-item list-group-item-action">
+          <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{{ note.title }}</h5>
+            <small class="text-muted">{{ note.updated_at.strftime('%Y-%m-%d') }}</small>
+          </div>
+          <p class="mb-1 text-truncate">{{ note.content_md }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No results.</p>
+  {% endif %}
+{% else %}
+  <p class="text-muted">Start typing to search your notes.</p>
+{% endif %}
+{% endblock %}
+

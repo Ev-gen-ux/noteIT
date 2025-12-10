@@ -1,0 +1,3 @@
+Instance-specific files (SQLite database, local config) live here.
+Do not commit the database file.
+

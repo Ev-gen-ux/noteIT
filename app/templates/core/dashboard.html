@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3">Dashboard</h1>
+  <div>
+    <a class="btn btn-primary" href="{{ url_for('notes.create_note') }}">New note</a>
+    <a class="btn btn-secondary" href="{{ url_for('folders.create_folder') }}">New folder</a>
+  </div>
+</div>
+<div class="welcome-card mb-4">
+  <div class="welcome-title">Welcome to NoteIt</div>
+  <p class="text-muted mb-3">Start by selecting a folder or creating a new note.</p>
+  <div class="quickstart-card">
+    <div class="quickstart-title">Quick Start</div>
+    <ul class="mb-0">
+      <li>Create folders to organize your notes</li>
+      <li>Write notes in markdown with live preview</li>
+      <li>Search, export, and manage your notes easily</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
+

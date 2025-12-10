@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <p class="text-uppercase text-muted fw-semibold mb-1 small">Preview</p>
+    <h1 class="h4 mb-0">NoteIt UI</h1>
+    <p class="text-muted mb-0">Посмотрите на интерфейс без входа.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{{ url_for('auth.login') }}">Login</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('auth.register') }}">Register</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">Notes list</h5>
+        <p class="text-muted small">Пример карточки списка заметок.</p>
+        <div class="list-group">
+          <div class="list-group-item d-flex justify-content-between">
+            <div>
+              <div class="fw-semibold">Project kickoff</div>
+              <div class="text-muted small">Checklist for meeting</div>
+            </div>
+            <span class="text-muted small">Today</span>
+          </div>
+          <div class="list-group-item d-flex justify-content-between">
+            <div>
+              <div class="fw-semibold">UI ideas</div>
+              <div class="text-muted small">Layouts, palette, spacing</div>
+            </div>
+            <span class="text-muted small">Yesterday</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">Editor preview</h5>
+        <p class="text-muted small">Пример Markdown-фрагмента.</p>
+        <div class="border rounded p-3 bg-light">
+          <h6>## Meeting notes</h6>
+          <ul class="mb-0">
+            <li>Define roadmap</li>
+            <li>Clarify ownership</li>
+            <li>Share design tokens</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
